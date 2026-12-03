@@ -358,11 +358,17 @@ section { padding: 72px 0; }
 /* ==========================================================================
    Card grid — tools
    ========================================================================== */
+/* Six tracks, so cards can be 3 across (2 tracks each) and a leftover row
+   always fills the width: a lone card spans all 6, a pair spans 3 each. */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 20px;
 }
+.card-grid > * { grid-column: span 2; }
+.card-grid > :nth-last-child(2):nth-child(3n+1),
+.card-grid > :last-child:nth-child(3n+2) { grid-column: span 3; }
+.card-grid > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
 
 /* Each tool section sets its own colour via one of these classes */
 .grp-it { --cat: var(--cat-it); }
@@ -409,22 +415,33 @@ section { padding: 72px 0; }
 
 .card-body { padding: 20px 24px 24px; }
 
-/* Full-width feature card: screenshot beside the text */
-.tool-card-wide {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
+/* On desktop, a card that ends up alone on the last row (or marked
+   .tool-card-wide) becomes a full-width feature card with the screenshot
+   beside the text; a pair on the last row just gets a shorter screenshot. */
+@media (min-width: 861px) {
+  .tool-card-wide,
+  .card-grid > .tool-card:last-child:nth-child(3n+1) {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+  }
+  .tool-card-wide .tool-shot,
+  .card-grid > .tool-card:last-child:nth-child(3n+1) .tool-shot {
+    height: 100%;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+  .tool-card-wide .card-body,
+  .card-grid > .tool-card:last-child:nth-child(3n+1) .card-body { padding: 32px 40px; }
+  .tool-card-wide h3,
+  .card-grid > .tool-card:last-child:nth-child(3n+1) h3 { font-size: 24px; }
+  .tool-card-wide p,
+  .card-grid > .tool-card:last-child:nth-child(3n+1) p { min-height: 0; font-size: 16px; max-width: 44ch; }
+
+  .card-grid > .tool-card:nth-last-child(2):nth-child(3n+1) .tool-shot,
+  .card-grid > .tool-card:last-child:nth-child(3n+2) .tool-shot { aspect-ratio: 2 / 1; }
 }
-.tool-card-wide .tool-shot {
-  height: 100%;
-  aspect-ratio: auto;
-  border-bottom: 0;
-  border-right: 1px solid var(--border);
-}
-.card-grid .tool-card-wide { grid-column: 1 / -1; }
-.tool-card-wide .card-body { padding: 32px 40px; }
-.tool-card-wide h3 { font-size: 24px; }
-.tool-card-wide p { min-height: 0; font-size: 16px; max-width: 44ch; }
 
 .tool-card h3 {
   font-size: 17px;
@@ -687,9 +704,16 @@ section { padding: 72px 0; }
   .hero-split { grid-template-columns: 1fr; gap: 40px; }
   .hero-visual .browser-frame-float { right: 0; }
 
-  .tool-card-wide { grid-template-columns: 1fr; }
-  .tool-card-wide .tool-shot { height: auto; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--border); }
-  .tool-card-wide .card-body { padding: 20px 24px 24px; }
+  /* Two columns: drop the desktop spans, and stretch an odd last card across */
+  .card-grid > *,
+  .card-grid > :nth-last-child(2):nth-child(3n+1),
+  .card-grid > :last-child:nth-child(3n+2),
+  .card-grid > :last-child:nth-child(3n+1) { grid-column: auto; }
+  .card-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (min-width: 641px) and (max-width: 860px) {
+  .card-grid > .tool-card:last-child:nth-child(odd) .tool-shot { aspect-ratio: 2 / 1; }
 }
 
 @media (max-width: 640px) {
