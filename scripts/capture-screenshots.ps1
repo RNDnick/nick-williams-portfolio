@@ -1,6 +1,8 @@
 # Captures the tool screenshots shown on the homepage into assets/images/screens/.
 # Uses headless Edge (already on Windows), so there's nothing to install.
-# Usage: powershell -ExecutionPolicy Bypass -File scripts/capture-screenshots.ps1
+# Usage: powershell -ExecutionPolicy Bypass -File scripts/capture-screenshots.ps1 [-Only subspaid,tax-estimator]
+
+param([string[]]$Only)
 
 $base = "https://rndnick.github.io/nick-williams-portfolio/tools"
 $shots = [ordered]@{
@@ -13,6 +15,7 @@ $shots = [ordered]@{
   "tradesman-crm"             = "https://rndnick.github.io/trade-crm/"
   "job-quote-calculator"      = "$base/job-quote-calculator/"
   "tax-estimator"             = "$base/tax-estimator/"
+  "subspaid"                  = "https://subspaid.com/"
 }
 
 $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
@@ -20,6 +23,7 @@ $out = Join-Path (Split-Path -Parent $PSScriptRoot) "assets\images\screens"
 New-Item -ItemType Directory -Force $out | Out-Null
 
 foreach ($name in $shots.Keys) {
+  if ($Only -and $Only -notcontains $name) { continue }
   $profile = Join-Path $env:TEMP "shot-profile-$name"
   $file = Join-Path $out "$name.png"
   & $edge --headless=new --disable-gpu --hide-scrollbars --window-size=1100,720 `
