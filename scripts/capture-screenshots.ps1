@@ -9,6 +9,7 @@ $shots = [ordered]@{
   "subnet-calculator"         = "$base/subnet-calculator/"
   "password-policy-generator" = "$base/password-policy-generator/"
   "asset-tracker"             = "$base/asset-tracker/"
+  "it-helpdesk"               = "https://rndnick.github.io/it-helpdesk/"
   "trailer-checklist"         = "https://safecouple.app/"
   "tachograph-calculator"     = "$base/tachograph-calculator/"
   "wtd-calculator"            = "$base/wtd-calculator/"

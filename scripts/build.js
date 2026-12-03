@@ -315,7 +315,7 @@ function build() {
     `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`
   );
 
-  const staticUrls = [`${SITE_URL}/`, `${SITE_URL}/blog/`, `${SITE_URL}/tools/tradesman-crm/`];
+  const staticUrls = [`${SITE_URL}/`, `${SITE_URL}/blog/`, `${SITE_URL}/tools/tradesman-crm/`, `${SITE_URL}/tools/it-helpdesk/`];
   const postUrls = posts.map((p) => `${SITE_URL}/blog/${p.slug}.html`);
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',

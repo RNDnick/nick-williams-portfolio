@@ -26,6 +26,7 @@ at the end of a session.
 - [x] Subnet & CIDR Calculator — live at tools/subnet-calculator/, client-side only (no data leaves the browser)
 - [x] Password Policy Generator — live at tools/password-policy-generator/, generates a copyable/downloadable plain-English policy doc, client-side only
 - [x] IT Asset Tracker — live at tools/asset-tracker/, data stored in the browser (localStorage) with CSV export and JSON backup/restore
+- [x] IT Service Desk — live demo at tools/it-helpdesk/ embeds the real DeskFlow app (it-helpdesk repo) in a wide browser frame; built from the TradeFlow CRM shell
 
 ## Driving tools
 - [x] Trailer Coupling Checklist (BLACK method) — live at https://safecouple.app, homepage card links there

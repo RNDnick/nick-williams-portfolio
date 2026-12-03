@@ -17,6 +17,7 @@ posts/*.md               Blog posts (front matter + Markdown)
 scripts/build.js         Builds posts/*.md + index.html into dist/
 scripts/templates/       HTML templates used by build.js
 tools/tradesman-crm/     Live CRM demo (self-contained, own JS/CSS)
+tools/it-helpdesk/       Live IT service desk demo (embeds the it-helpdesk repo)
 assets/images/screens/   Tool screenshots shown on the homepage (generated)
 scripts/capture-screenshots.ps1   Regenerates those screenshots with headless Edge
 serve.ps1                Tiny local web server for previewing (same as the other projects)
