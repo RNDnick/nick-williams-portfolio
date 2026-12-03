@@ -17,6 +17,9 @@ posts/*.md               Blog posts (front matter + Markdown)
 scripts/build.js         Builds posts/*.md + index.html into dist/
 scripts/templates/       HTML templates used by build.js
 tools/tradesman-crm/     Live CRM demo (self-contained, own JS/CSS)
+assets/images/screens/   Tool screenshots shown on the homepage (generated)
+scripts/capture-screenshots.ps1   Regenerates those screenshots with headless Edge
+serve.ps1                Tiny local web server for previewing (same as the other projects)
 dist/                    Build output (git-ignored, generated on every deploy)
 .github/workflows/       GitHub Actions: builds and deploys to GitHub Pages
 ```
@@ -65,6 +68,19 @@ Tool cards currently link to `#` — replace each `href="#"` with the
 tool's real URL as it goes live. The Tradesman CRM card is the exception:
 it already links to `tools/tradesman-crm/`, a live demo built into this
 site (see below).
+
+## Tool screenshots
+
+The homepage hero and every tool card show a static screenshot of the
+live tool, kept in `assets/images/screens/`. When a tool's look changes
+noticeably, regenerate them (Windows, uses the Edge you already have):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/capture-screenshots.ps1
+```
+
+It captures the deployed pages, so push the tool change first, then run
+it, then commit the updated images.
 
 ## Local preview
 

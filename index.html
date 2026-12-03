@@ -61,20 +61,33 @@
 </nav>
 
 <header class="hero">
-  <div class="wrap">
-    <span class="pill"><span class="dot"></span>IT Ops Manager · LGV Driver · Fixer</span>
-    <h1>I build tools for the problems I've actually had.</h1>
-    <p class="lede">Ten years managing IT operations, now driving HGVs. Two very different jobs, the same instinct — when something's annoying and nobody's fixed it, I build the tool myself. This is where I post those tools, and how I made them.</p>
-    <div class="actions">
-      <a href="#work" class="btn btn-primary">See the tools</a>
-      <a href="#about" class="btn btn-secondary">About me</a>
+  <div class="wrap hero-split">
+    <div>
+      <span class="pill"><span class="dot"></span>IT Ops Manager · LGV Driver · Fixer</span>
+      <h1>I build tools for the problems I've actually had.</h1>
+      <p class="lede">Ten years managing IT operations, now driving HGVs. Two very different jobs, the same instinct — when something's annoying and nobody's fixed it, I build the tool myself. This is where I post those tools, and how I made them.</p>
+      <div class="actions">
+        <a href="#work" class="btn btn-primary">See the tools</a>
+        <a href="#about" class="btn btn-secondary">About me</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="browser-frame">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">Subnet &amp; CIDR Calculator</span></div>
+        <img src="assets/images/screens/subnet-calculator.png" alt="Screenshot of the Subnet &amp; CIDR Calculator" width="1100" height="720">
+      </div>
+      <div class="browser-frame browser-frame-float">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">Tachograph Break Calculator</span></div>
+        <img src="assets/images/screens/tachograph-calculator.png" alt="Screenshot of the Tachograph Break Calculator" width="1100" height="720">
+      </div>
     </div>
   </div>
 </header>
 
 <main>
 
-  <section class="tools-section" id="work">
+  <section class="grp-it" id="work">
     <div class="wrap">
 
       <div class="section-head">
@@ -87,44 +100,37 @@
       <div class="card-grid">
 
         <a href="tools/subnet-calculator/" class="tool-card">
-          <span class="icon-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/>
-              <circle cx="7" cy="7" r="0.6" fill="currentColor"/><circle cx="7" cy="17" r="0.6" fill="currentColor"/>
-            </svg>
-          </span>
-          <h3>Subnet &amp; CIDR Calculator</h3>
-          <p>Host ranges, broadcast addresses and usable IPs, worked out instantly.</p>
-          <span class="try-link">Try it →</span>
+          <img class="tool-shot" src="assets/images/screens/subnet-calculator.png" alt="Screenshot of the Subnet &amp; CIDR Calculator" width="1100" height="720" loading="lazy">
+          <div class="card-body">
+            <h3>Subnet &amp; CIDR Calculator</h3>
+            <p>Host ranges, broadcast addresses and usable IPs, worked out instantly.</p>
+            <span class="try-link">Try it →</span>
+          </div>
         </a>
 
         <a href="tools/password-policy-generator/" class="tool-card">
-          <span class="icon-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="5" y="10.5" width="14" height="9.5" rx="1.8"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>
-            </svg>
-          </span>
-          <h3>Password Policy Generator</h3>
-          <p>A clear, compliant policy to hand to staff — ready in under a minute.</p>
-          <span class="try-link">Try it →</span>
+          <img class="tool-shot" src="assets/images/screens/password-policy-generator.png" alt="Screenshot of the Password Policy Generator" width="1100" height="720" loading="lazy">
+          <div class="card-body">
+            <h3>Password Policy Generator</h3>
+            <p>A clear, compliant policy to hand to staff — ready in under a minute.</p>
+            <span class="try-link">Try it →</span>
+          </div>
         </a>
 
         <a href="tools/asset-tracker/" class="tool-card">
-          <span class="icon-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="5" y="3.5" width="14" height="17" rx="1.8"/><path d="M9 3.5h6v2.6H9z"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="15.5" y2="14"/><line x1="8.5" y1="17.5" x2="13" y2="17.5"/>
-            </svg>
-          </span>
-          <h3>IT Asset Tracker</h3>
-          <p>A no-budget warranty and asset log for teams too small for proper tooling.</p>
-          <span class="try-link">Try it →</span>
+          <img class="tool-shot" src="assets/images/screens/asset-tracker.png" alt="Screenshot of the IT Asset Tracker" width="1100" height="720" loading="lazy">
+          <div class="card-body">
+            <h3>IT Asset Tracker</h3>
+            <p>A no-budget warranty and asset log for teams too small for proper tooling.</p>
+            <span class="try-link">Try it →</span>
+          </div>
         </a>
 
       </div>
     </div>
   </section>
 
-  <section class="tools-section">
+  <section class="band grp-road">
     <div class="wrap">
 
       <div class="section-head">
@@ -137,43 +143,37 @@
       <div class="card-grid">
 
         <a href="https://safecouple.app" class="tool-card">
-          <span class="icon-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="9" width="11" height="7.5" rx="1"/><path d="M13.5 11h3.6l3.4 3v2.5h-7z"/><circle cx="7" cy="18.5" r="1.7"/><circle cx="17" cy="18.5" r="1.7"/>
-            </svg>
-          </span>
-          <h3>Trailer Coupling Checklist</h3>
-          <p>Timestamped photo evidence for every BLACK step — brakes to kingpin.</p>
-          <span class="try-link">Try it →</span>
+          <img class="tool-shot" src="assets/images/screens/trailer-checklist.png" alt="Screenshot of the SafeCouple trailer coupling checklist" width="1100" height="720" loading="lazy">
+          <div class="card-body">
+            <h3>Trailer Coupling Checklist</h3>
+            <p>Timestamped photo evidence for every BLACK step — brakes to kingpin.</p>
+            <span class="try-link">Try it →</span>
+          </div>
         </a>
 
         <a href="tools/tachograph-calculator/" class="tool-card">
-          <span class="icon-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/><path d="M9.5 2.5h5"/>
-            </svg>
-          </span>
-          <h3>Tachograph Break Calculator</h3>
-          <p>Know exactly when your next legal break is due, before you're asking.</p>
-          <span class="try-link">Try it →</span>
+          <img class="tool-shot" src="assets/images/screens/tachograph-calculator.png" alt="Screenshot of the Tachograph Break Calculator" width="1100" height="720" loading="lazy">
+          <div class="card-body">
+            <h3>Tachograph Break Calculator</h3>
+            <p>Know exactly when your next legal break is due, before you're asking.</p>
+            <span class="try-link">Try it →</span>
+          </div>
         </a>
 
         <a href="tools/wtd-calculator/" class="tool-card">
-          <span class="icon-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="4" y="4.5" width="16" height="16" rx="2"/><line x1="4" y1="9.5" x2="20" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/>
-            </svg>
-          </span>
-          <h3>Working Time Directive Calculator</h3>
-          <p>Check your hours against the WTD rules without digging through the regs.</p>
-          <span class="try-link">Try it →</span>
+          <img class="tool-shot" src="assets/images/screens/wtd-calculator.png" alt="Screenshot of the Working Time Directive Calculator" width="1100" height="720" loading="lazy">
+          <div class="card-body">
+            <h3>Working Time Directive Calculator</h3>
+            <p>Check your hours against the WTD rules without digging through the regs.</p>
+            <span class="try-link">Try it →</span>
+          </div>
         </a>
 
       </div>
     </div>
   </section>
 
-  <section class="tools-section">
+  <section class="grp-biz">
     <div class="wrap">
 
       <div class="section-head">
@@ -186,43 +186,37 @@
       <div class="card-grid">
 
         <a href="tools/tradesman-crm/" class="tool-card">
-          <span class="icon-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14.5 4.5 19 9l-9.5 9.5L4.5 20l1.5-5z"/>
-            </svg>
-          </span>
-          <h3>Tradesman CRM</h3>
-          <p>A bespoke CRM built to order for sole traders — a fraction of what off-the-shelf platforms cost.</p>
-          <span class="try-link">See it in action →</span>
+          <img class="tool-shot" src="assets/images/screens/tradesman-crm.png" alt="Screenshot of the TradeFlow CRM dashboard" width="1100" height="720" loading="lazy">
+          <div class="card-body">
+            <h3>Tradesman CRM</h3>
+            <p>A bespoke CRM built to order for sole traders — a fraction of what off-the-shelf platforms cost.</p>
+            <span class="try-link">See it in action →</span>
+          </div>
         </a>
 
         <a href="tools/job-quote-calculator/" class="tool-card">
-          <span class="icon-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 2.5h7l3.5 3.5V21.5h-10.5z"/><path d="M14 2.5V6h3.5"/><line x1="8.5" y1="12" x2="14.5" y2="12"/><line x1="8.5" y1="15.5" x2="14.5" y2="15.5"/>
-            </svg>
-          </span>
-          <h3>Job Quote Calculator</h3>
-          <p>Fast, consistent quotes for one-off jobs — materials, time and margin.</p>
-          <span class="try-link">Try it →</span>
+          <img class="tool-shot" src="assets/images/screens/job-quote-calculator.png" alt="Screenshot of the Job Quote Calculator" width="1100" height="720" loading="lazy">
+          <div class="card-body">
+            <h3>Job Quote Calculator</h3>
+            <p>Fast, consistent quotes for one-off jobs — materials, time and margin.</p>
+            <span class="try-link">Try it →</span>
+          </div>
         </a>
 
         <a href="tools/tax-estimator/" class="tool-card">
-          <span class="icon-chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><line x1="6" y1="18" x2="18" y2="6"/>
-            </svg>
-          </span>
-          <h3>Self-Employed Tax Estimator</h3>
-          <p>A quick, honest ballpark of your tax and NI bill before it lands.</p>
-          <span class="try-link">Try it →</span>
+          <img class="tool-shot" src="assets/images/screens/tax-estimator.png" alt="Screenshot of the Self-Employed Tax Estimator" width="1100" height="720" loading="lazy">
+          <div class="card-body">
+            <h3>Self-Employed Tax Estimator</h3>
+            <p>A quick, honest ballpark of your tax and NI bill before it lands.</p>
+            <span class="try-link">Try it →</span>
+          </div>
         </a>
 
       </div>
     </div>
   </section>
 
-  <section id="blog">
+  <section class="band-white" id="blog">
     <div class="wrap">
       <div class="section-head">
         <h2>Latest posts</h2>

@@ -12,6 +12,19 @@
   --accent-dark: #9C4308;
   --border: #E6E2D8;
   --placeholder-bg: #ECE7DA;
+  --band: #EFEAE0;
+
+  --dark: #17181A;
+  --dark-raised: #232529;
+  --dark-line: #34373C;
+  --on-dark: #F6F4EF;
+  --on-dark-muted: #B9B6AD;
+
+  /* Tool-group colours; each section sets --cat to one of these */
+  --cat-it: #2F5D7C;
+  --cat-road: #C2540A;
+  --cat-biz: #3F6B4F;
+  --cat: var(--accent);
 
   --radius-lg: 16px;
   --radius-md: 12px;
@@ -111,9 +124,9 @@ p { margin: 0; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(246, 244, 239, 0.88);
+  background: rgba(23, 24, 26, 0.92);
   backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--dark-line);
 }
 
 .site-nav .wrap {
@@ -127,7 +140,7 @@ p { margin: 0; }
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 19px;
-  color: var(--text);
+  color: var(--on-dark);
 }
 
 .nav-links {
@@ -142,17 +155,17 @@ p { margin: 0; }
 .nav-links a:not(.btn) {
   font-size: 15px;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--on-dark-muted);
   transition: color 0.15s ease;
 }
-.nav-links a:not(.btn):hover { color: var(--text); }
+.nav-links a:not(.btn):hover { color: #FFFFFF; }
 
 .nav-right { display: flex; align-items: center; gap: 32px; }
 
 .nav-toggle {
   display: none;
   background: none;
-  border: 1px solid var(--border);
+  border: 1px solid var(--dark-line);
   border-radius: var(--radius-sm);
   width: 40px;
   height: 40px;
@@ -160,7 +173,7 @@ p { margin: 0; }
   justify-content: center;
   cursor: pointer;
 }
-.nav-toggle svg { width: 20px; height: 20px; color: var(--text); }
+.nav-toggle svg { width: 20px; height: 20px; color: var(--on-dark); }
 
 /* ==========================================================================
    Standalone tool page topbar (subnet calculator, password policy, etc.)
@@ -191,7 +204,74 @@ p { margin: 0; }
    Hero
    ========================================================================== */
 .hero {
-  padding: 88px 0 64px;
+  padding: 72px 0 88px;
+  background: var(--dark);
+}
+
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero .pill {
+  background: var(--dark-raised);
+  border-color: var(--dark-line);
+  color: #D8D5CC;
+}
+
+.hero .btn-secondary {
+  color: var(--on-dark);
+  border-color: #55595F;
+}
+.hero .btn-secondary:hover { border-color: var(--on-dark); }
+
+/* Browser-window frames holding tool screenshots */
+.browser-frame {
+  background: var(--surface);
+  border: 1px solid var(--dark-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  background: #FBFAF7;
+}
+.browser-bar i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.browser-url {
+  margin-left: 8px;
+  padding: 2px 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.browser-frame img { width: 100%; height: auto; }
+
+.hero-visual {
+  position: relative;
+  padding-bottom: 56px;
+}
+.hero-visual .browser-frame-float {
+  position: absolute;
+  right: -14px;
+  bottom: 0;
+  width: 46%;
 }
 
 .pill {
@@ -220,12 +300,14 @@ p { margin: 0; }
   font-weight: 700;
   max-width: 15ch;
   margin-bottom: 24px;
+  color: var(--on-dark);
 }
 
 .hero .lede {
   font-size: 18px;
   max-width: 62ch;
   margin-bottom: 36px;
+  color: var(--on-dark-muted);
 }
 
 .hero .actions {
@@ -238,6 +320,9 @@ p { margin: 0; }
    Section scaffolding
    ========================================================================== */
 section { padding: 72px 0; }
+
+.band { background: var(--band); }
+.band-white { background: var(--surface); }
 
 .section-head {
   display: flex;
@@ -279,35 +364,49 @@ section { padding: 72px 0; }
   gap: 20px;
 }
 
+/* Each tool section sets its own colour via one of these classes */
+.grp-it { --cat: var(--cat-it); }
+.grp-road { --cat: var(--cat-road); }
+.grp-biz { --cat: var(--cat-biz); }
+
+.grp-it .eyebrow, .grp-road .eyebrow, .grp-biz .eyebrow { color: var(--cat); }
+.grp-it .eyebrow::before, .grp-road .eyebrow::before, .grp-biz .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border-radius: 2px;
+  background: var(--cat);
+}
+
 .tool-card {
+  display: block;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--cat);
   border-radius: var(--radius-lg);
-  padding: 26px 24px;
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .tool-card:hover {
   transform: translateY(-4px);
-  border-color: var(--accent);
+  border-color: var(--cat);
   box-shadow: 0 12px 28px -18px rgba(23, 24, 26, 0.28);
 }
 
-.icon-chip {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-sm);
+.tool-shot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top left;
+  border-bottom: 1px solid var(--border);
   background: var(--placeholder-bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
 }
-.icon-chip svg {
-  width: 20px;
-  height: 20px;
-  stroke: var(--accent-dark);
-}
+
+.card-body { padding: 20px 24px 24px; }
 
 .tool-card h3 {
   font-size: 17px;
@@ -328,10 +427,10 @@ section { padding: 72px 0; }
   gap: 6px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--cat);
   transition: gap 0.15s ease;
 }
-.try-link:hover { gap: 10px; color: var(--accent-dark); }
+.try-link:hover { gap: 10px; }
 
 /* ==========================================================================
    Blog cards
@@ -567,6 +666,8 @@ section { padding: 72px 0; }
   .about-grid { grid-template-columns: 1fr; }
   .about-image { max-width: 340px; margin: 0 auto; order: -1; }
   .hero h1 { font-size: 42px; }
+  .hero-split { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual .browser-frame-float { right: 0; }
 }
 
 @media (max-width: 640px) {
@@ -583,8 +684,8 @@ section { padding: 72px 0; }
     top: 72px;
     left: 0;
     right: 0;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    background: var(--dark);
+    border-bottom: 1px solid var(--dark-line);
     padding: 16px 24px 24px;
   }
   .site-nav.open .nav-links a { padding: 10px 0; width: 100%; }
