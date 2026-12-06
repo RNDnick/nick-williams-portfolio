@@ -27,6 +27,7 @@ at the end of a session.
 - [x] Password Policy Generator — live at tools/password-policy-generator/, generates a copyable/downloadable plain-English policy doc, client-side only
 - [x] IT Asset Tracker — live at tools/asset-tracker/, data stored in the browser (localStorage) with CSV export and JSON backup/restore
 - [x] Starter & Leaver Checklist Builder — live at tools/starter-leaver/, pick the systems and kit, get a dated tick-off checklist (starter or leaver, with a sensitive-exit mode), notes per task, print, copy as text, CSV, saved in the browser; `?example` opens a demo for the card screenshot
+- [x] Email & DNS Health Checker — live at tools/email-dns-checker/, looks up a domain's MX, SPF (with lookup count), DKIM (common selectors or one you give), DMARC, MTA-STS, TLS-RPT, nameservers, DNSSEC, CAA and web records over DNS-over-HTTPS (Cloudflare, Google as back-up), each explained in plain English with what to fix first; copy report, shareable `?domain=` link; `?example` shows a made-up domain for the card screenshot
 - [x] IT Service Desk — live demo at tools/it-helpdesk/ embeds the real DeskFlow app (it-helpdesk repo) in a wide browser frame; built from the TradeFlow CRM shell
 
 ## Driving tools
