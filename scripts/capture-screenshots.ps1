@@ -19,6 +19,7 @@ $shots = [ordered]@{
   "subspaid"                  = "https://subspaid.com/"
   "stageflow"                 = "https://rndnick.github.io/stageflow/#/p/ex_warehouse/overview"
   "cis-invoice"               = "$base/cis-invoice/?example"
+  "starter-leaver"            = "$base/starter-leaver/?example"
 }
 
 $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"

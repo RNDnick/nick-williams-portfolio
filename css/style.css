@@ -182,6 +182,7 @@ p { margin: 0; }
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
+.tool-topbar .brand { color: var(--text); }
 .tool-topbar-inner {
   display: flex;
   align-items: center;
