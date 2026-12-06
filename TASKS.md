@@ -9,7 +9,7 @@ at the end of a session.
 - [x] Badge wording decided ("IT Ops Manager · LGV Driver · Fixer")
 - [x] Build homepage in Claude Code (static HTML/CSS/JS)
 - [ ] Real profile photo / headshot
-- [ ] CV file for download
+- [x] CV file for download (assets/cv/nick-williams-cv.pdf, "Portfolio Style" CV, added Dec 2026)
 - [x] Set up Markdown-based blog templating
 - [x] Choose hosting — went with GitHub Pages (same as the other projects); Netlify/Vercel configs are in the repo too if that changes
 - [ ] Choose and connect domain

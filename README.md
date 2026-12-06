@@ -105,7 +105,7 @@ fine — pushing to GitHub builds it for you regardless.
 - [ ] `mailto:hello@example.com` — two occurrences in `index.html`, plus
       one in each blog template (`scripts/templates/*.html`)
 - [ ] Footer / nav social links (LinkedIn, X, GitHub, Email) — currently `#`
-- [ ] `assets/cv/nick-williams-cv.pdf` — see `assets/cv/README.md`
+- [x] `assets/cv/nick-williams-cv.pdf` — see `assets/cv/README.md`
 - [ ] `assets/images/profile.jpg` — see `assets/images/README.md`
 - [ ] Tool card links in `index.html` — currently `#`, one per tool
       (except the Tradesman CRM, which links to its live demo)
