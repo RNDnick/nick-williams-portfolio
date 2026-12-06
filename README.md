@@ -104,7 +104,7 @@ fine — pushing to GitHub builds it for you regardless.
       and `sitemap.xml`)
 - [x] Real contact email in place of the `hello@example.com` placeholder — two occurrences in `index.html`, plus
       one in each blog template (`scripts/templates/*.html`)
-- [ ] Footer / nav social links (LinkedIn, X, GitHub, Email) — currently `#`
+- [ ] Footer / nav social links — GitHub and Email done, X removed (not used); LinkedIn is still `#`
 - [x] `assets/cv/nick-williams-cv.pdf` — see `assets/cv/README.md`
 - [ ] `assets/images/profile.jpg` — see `assets/images/README.md`
 - [ ] Tool card links in `index.html` — currently `#`, one per tool
