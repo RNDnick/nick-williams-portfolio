@@ -17,6 +17,7 @@ $shots = [ordered]@{
   "job-quote-calculator"      = "$base/job-quote-calculator/"
   "tax-estimator"             = "$base/tax-estimator/"
   "subspaid"                  = "https://subspaid.com/"
+  "stageflow"                 = "https://rndnick.github.io/stageflow/#/p/ex_warehouse/overview"
 }
 
 $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"

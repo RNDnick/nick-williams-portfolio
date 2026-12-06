@@ -38,8 +38,17 @@ at the end of a session.
 - [x] Job Quote Calculator — live at tools/job-quote-calculator/, live quote builder (line items, markup, optional VAT/deposit) with print-to-PDF and copy-as-text, one-shot (no saved history, by design — the Tradesman CRM covers record-keeping)
 - [x] Self-Employed Tax Estimator — live at tools/tax-estimator/, estimates Income Tax (rest-of-UK/Scotland bands) and Class 4 NI on profit, accounts for other taxable income when stacking bands, client-side only
 
+- [x] StageFlow Project Planner — live at https://rndnick.github.io/stageflow/ (repo RNDnick/stageflow), PRINCE2-style planner with a simple backlog mode; card on the v2 portfolio site
+
 ## Side projects
 - [x] SubsPaid — live at https://subspaid.com, featured in its own "Side project" section on the homepage (wide card with screenshot)
+
+## New tool ideas
+Tracked in StageFlow's **Tool roadmap** project (https://rndnick.github.io/stageflow/#/p/ex_roadmap/work),
+not in this file. Its data lives in the browser, so export it from StageFlow's Settings
+when you want a copy, and tell Claude Code when a tool is finished so the site cards,
+command palette and screenshots get added. The first three to build are the CIS and invoice
+tool, the drivers' hours planner and the starter/leaver checklist builder.
 
 ## Ideas / not yet scoped
 - [ ] Car how-to videos (ties into the "Fixer" angle now that badge wording's confirmed)
