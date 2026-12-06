@@ -102,7 +102,7 @@ fine — pushing to GitHub builds it for you regardless.
       set in `index.html` (canonical/OG/JSON-LD) and as `SITE_URL` at the
       top of `scripts/build.js` (used by the blog templates, `robots.txt`
       and `sitemap.xml`)
-- [ ] `mailto:hello@example.com` — two occurrences in `index.html`, plus
+- [x] Real contact email in place of the `hello@example.com` placeholder — two occurrences in `index.html`, plus
       one in each blog template (`scripts/templates/*.html`)
 - [ ] Footer / nav social links (LinkedIn, X, GitHub, Email) — currently `#`
 - [x] `assets/cv/nick-williams-cv.pdf` — see `assets/cv/README.md`
