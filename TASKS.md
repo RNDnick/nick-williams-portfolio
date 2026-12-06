@@ -37,7 +37,7 @@ at the end of a session.
 - [x] Tradesman CRM — live demo on the portfolio embeds the real TradeFlow app (trade-crm repo); homepage card positions it as bespoke/paid, not free
 - [x] Job Quote Calculator — live at tools/job-quote-calculator/, live quote builder (line items, markup, optional VAT/deposit) with print-to-PDF and copy-as-text, one-shot (no saved history, by design — the Tradesman CRM covers record-keeping)
 - [x] Self-Employed Tax Estimator — live at tools/tax-estimator/, estimates Income Tax (rest-of-UK/Scotland bands) and Class 4 NI on profit, accounts for other taxable income when stacking bands, client-side only
-
+- [x] CIS & Invoice Tool — live at tools/cis-invoice/, invoice builder with CIS deduction (20/30/0%), VAT or domestic reverse charge, saved invoices with status, tax-year CIS totals and CSV export; shares quote.css with the Job Quote Calculator; `?example` fills a demo invoice for the card screenshot; rules checked against GOV.UK Dec 2026
 - [x] StageFlow Project Planner — live at https://rndnick.github.io/stageflow/ (repo RNDnick/stageflow), PRINCE2-style planner with a simple backlog mode; card on the v2 portfolio site
 
 ## Side projects
