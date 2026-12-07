@@ -4,7 +4,7 @@
 
 param([string[]]$Only)
 
-$base = "https://rndnick.github.io/nick-williams-portfolio/tools"
+$base = "https://builtbynick.co.uk/tools"
 $shots = [ordered]@{
   "subnet-calculator"         = "$base/subnet-calculator/"
   "password-policy-generator" = "$base/password-policy-generator/"

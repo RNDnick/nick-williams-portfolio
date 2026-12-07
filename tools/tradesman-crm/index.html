@@ -3,72 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tradesman CRM — live demo — Nick Williams</title>
-<meta name="description" content="TradeFlow, the real CRM I built for sole traders — seeded with fake data and running live below, not a mockup.">
-
-<!-- TODO: update once a custom domain is live -->
-<link rel="canonical" href="https://your-domain.example/tools/tradesman-crm/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nick Williams">
-<meta property="og:title" content="Tradesman CRM — live demo">
-<meta property="og:description" content="TradeFlow, the real CRM I built for sole traders — seeded with fake data and running live below, not a mockup.">
-<meta property="og:url" content="https://your-domain.example/tools/tradesman-crm/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Tradesman CRM — live demo">
-<meta name="twitter:description" content="TradeFlow, the real CRM I built for sole traders — seeded with fake data and running live below, not a mockup.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="../../css/style.css">
-<link rel="stylesheet" href="crm.css">
-<link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+<title>Tradesman CRM — live demo has moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://builtbynick.co.uk/tools/tradesman-crm/">
+<noscript><meta http-equiv="refresh" content="0; url=https://builtbynick.co.uk/tools/tradesman-crm/"></noscript>
+<style>
+  body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f4ef;color:#1d1d1b}
+  main{max-width:34rem;padding:2rem}
+  h1{font-size:1.4rem;margin:0 0 .75rem}
+  a.btn{display:inline-block;margin:.25rem .5rem .25rem 0;padding:.6rem 1rem;border-radius:8px;background:#c4510c;color:#fff;text-decoration:none;font-weight:600}
+  a.alt{background:#fff;color:#1d1d1b;border:1px solid #bbb}
+</style>
 </head>
 <body>
-
-<header class="tool-topbar">
-  <div class="wrap tool-topbar-inner">
-    <a href="https://builtbynick.co.uk/" class="brand">Nick Williams</a>
-    <span class="pill tool-live-pill"><span class="dot"></span>TradeFlow — the real app, fake business data</span>
-    <a class="btn btn-primary btn-small" href="mailto:nickswilliams@googlemail.com?subject=Tradesman%20CRM%20enquiry">Enquire →</a>
-  </div>
-</header>
-
-<main class="wrap crm-shell">
-
-  <div class="crm-intro">
-    <a href="https://builtbynick.co.uk/#work" class="back-link">← Back to the portfolio</a>
-    <span class="eyebrow">Tradesman CRM</span>
-    <h1>See it in action</h1>
-    <p class="lede">This is TradeFlow, the CRM itself — not a mockup of one. It's seeded with a fake electrical business, fake leads and fake jobs, so feel free to click around: move a lead through the pipeline, open a job, check the calendar. Built mobile-first, so it's most at home at phone width below, but it also runs full-screen with a desktop nav.</p>
-    <a href="https://rndnick.github.io/trade-crm/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">Open full-screen ↗</a>
-  </div>
-
-  <div class="crm-frame-wrap">
-    <div class="device-frame">
-      <iframe
-        src="https://rndnick.github.io/trade-crm/"
-        title="TradeFlow — live CRM app"
-        loading="lazy"
-      ></iframe>
-    </div>
-    <p class="crm-frame-note">If the embed above doesn't load (some browsers block third-party frames), <a href="https://rndnick.github.io/trade-crm/" target="_blank" rel="noopener">open it directly instead ↗</a>.</p>
-  </div>
-
+<main>
+  <h1>Tradesman CRM — live demo has moved</h1>
+  <p id="msg">Taking you to its new home at builtbynick.co.uk&hellip;</p>
+  <p id="links"><a class="btn" id="go" href="https://builtbynick.co.uk/tools/tradesman-crm/">Go to the new page</a></p>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p class="copyright">© <span id="year">2026</span> Nick Williams. Built with Claude Code.</p>
-    <ul class="footer-links">
-      <li><a href="https://www.linkedin.com/in/nick-williams-2835b914">LinkedIn</a></li>
-      <li><a href="https://github.com/RNDnick">GitHub</a></li>
-      <li><a href="mailto:nickswilliams@googlemail.com">Email</a></li>
-    </ul>
-  </div>
-</footer>
-
-<script src="../../js/main.js"></script>
+<script>
+(function () {
+  var dest = 'https://builtbynick.co.uk/tools/tradesman-crm/' + location.search + location.hash;
+  document.getElementById('go').href = dest;
+  // Saved data lives in this address's browser storage and can't follow the move,
+  // so if there is some, offer the old copy (to export or print it) before leaving.
+  var saved = false;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('nw-') === 0 && k !== 'nw-edc-recent-v1') { saved = true; break; }
+    }
+  } catch (e) {}
+  if (!saved) { location.replace(dest); return; }
+  document.getElementById('msg').textContent = 'You have data saved in this browser against the old address. It cannot move across automatically, so open the old copy first if you need to export or print it.';
+  document.getElementById('links').insertAdjacentHTML('beforeend', '<a class="btn alt" href="legacy.html' + location.search + '">Open the old copy</a>');
+})();
+</script>
 </body>
 </html>

@@ -3,156 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Quote Calculator — Nick Williams</title>
-<meta name="description" content="Build a clean, consistent quote for a one-off job — line items, markup, VAT and deposit — ready to print, save as PDF, or copy as text.">
-
-<!-- TODO: update once a custom domain is live -->
-<link rel="canonical" href="https://your-domain.example/tools/job-quote-calculator/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nick Williams">
-<meta property="og:title" content="Job Quote Calculator">
-<meta property="og:description" content="Build a clean, consistent quote for a one-off job — line items, markup, VAT and deposit — ready to print, save as PDF, or copy as text.">
-<meta property="og:url" content="https://your-domain.example/tools/job-quote-calculator/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Job Quote Calculator">
-<meta name="twitter:description" content="Build a clean, consistent quote for a one-off job — line items, markup, VAT and deposit — ready to print, save as PDF, or copy as text.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="../../css/style.css">
-<link rel="stylesheet" href="quote.css">
-<link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+<title>Job Quote Calculator has moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://builtbynick.co.uk/tools/job-quote-calculator/">
+<noscript><meta http-equiv="refresh" content="0; url=https://builtbynick.co.uk/tools/job-quote-calculator/"></noscript>
+<style>
+  body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f4ef;color:#1d1d1b}
+  main{max-width:34rem;padding:2rem}
+  h1{font-size:1.4rem;margin:0 0 .75rem}
+  a.btn{display:inline-block;margin:.25rem .5rem .25rem 0;padding:.6rem 1rem;border-radius:8px;background:#c4510c;color:#fff;text-decoration:none;font-weight:600}
+  a.alt{background:#fff;color:#1d1d1b;border:1px solid #bbb}
+</style>
 </head>
 <body>
-
-<header class="tool-topbar no-print">
-  <div class="wrap tool-topbar-inner">
-    <a href="https://builtbynick.co.uk/" class="brand">Nick Williams</a>
-    <span class="pill tool-live-pill"><span class="dot"></span>Runs entirely in your browser — nothing is sent anywhere</span>
-    <a class="btn btn-primary btn-small" href="https://builtbynick.co.uk/#work">More tools →</a>
-  </div>
-</header>
-
-<main class="wrap quote-shell">
-
-  <div class="quote-intro no-print">
-    <a href="https://builtbynick.co.uk/#work" class="back-link">← Back to the portfolio</a>
-    <span class="eyebrow">Job Quote Calculator</span>
-    <h1>Build a quote in a couple of minutes</h1>
-    <p class="lede">Add your line items, set a markup and (if you're VAT registered) a rate, and the quote on the right updates live. Print it straight to PDF, or copy it as plain text to paste into an email. Nothing is saved except your business details below, so you don't have to retype them each time.</p>
-  </div>
-
-  <div class="quote-layout">
-
-    <form class="quote-card quote-form no-print" id="quote-form">
-
-      <fieldset class="quote-fieldset">
-        <legend>From</legend>
-        <div class="quote-field-row">
-          <div class="quote-field-group">
-            <label for="business-name">Business name</label>
-            <input type="text" id="business-name" placeholder="Your business name">
-          </div>
-          <div class="quote-field-group">
-            <label for="business-contact">Contact details</label>
-            <input type="text" id="business-contact" placeholder="Phone / email">
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset class="quote-fieldset">
-        <legend>Quote details</legend>
-        <div class="quote-field-group">
-          <label for="client-name">Client name</label>
-          <input type="text" id="client-name" placeholder="Client or company name">
-        </div>
-        <div class="quote-field-group">
-          <label for="job-description">Job description / site address</label>
-          <textarea id="job-description" placeholder="What the job is, and where"></textarea>
-        </div>
-        <div class="quote-field-row cols-3">
-          <div class="quote-field-group">
-            <label for="quote-ref">Quote reference</label>
-            <input type="text" id="quote-ref">
-          </div>
-          <div class="quote-field-group">
-            <label for="quote-date">Quote date</label>
-            <input type="date" id="quote-date">
-          </div>
-          <div class="quote-field-group">
-            <label for="valid-days">Valid for (days)</label>
-            <input type="number" id="valid-days" min="1" max="365" value="30">
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset class="quote-fieldset">
-        <legend>Line items</legend>
-        <div class="quote-lines-head">
-          <span>Description</span>
-          <span>Qty</span>
-          <span>Unit price</span>
-          <span>Amount</span>
-          <span></span>
-        </div>
-        <div class="quote-lines" id="quote-lines"></div>
-        <button type="button" class="btn btn-secondary btn-small" id="add-line-btn">+ Add line</button>
-      </fieldset>
-
-      <fieldset class="quote-fieldset">
-        <legend>Totals</legend>
-        <div class="quote-field-row">
-          <div class="quote-field-group">
-            <label for="markup-percent">Markup %</label>
-            <input type="number" id="markup-percent" min="0" max="500" step="0.5" value="15">
-          </div>
-          <div class="quote-field-group">
-            <label for="deposit-percent">Deposit % (optional)</label>
-            <input type="number" id="deposit-percent" min="0" max="100" step="5" value="0">
-          </div>
-        </div>
-        <label class="quote-check"><input type="checkbox" id="vat-enabled"> VAT registered</label>
-        <div class="quote-field-group" id="vat-rate-group" hidden>
-          <label for="vat-percent">VAT rate %</label>
-          <input type="number" id="vat-percent" min="0" max="100" step="0.5" value="20">
-        </div>
-        <div class="quote-field-group">
-          <label for="quote-notes">Notes / terms (optional)</label>
-          <textarea id="quote-notes" placeholder="e.g. Payment due within 14 days of completion."></textarea>
-        </div>
-      </fieldset>
-
-    </form>
-
-    <div class="quote-card quote-preview-card">
-      <div class="quote-preview-header no-print">
-        <span class="quote-preview-label">Preview</span>
-        <div class="quote-preview-actions">
-          <button type="button" class="btn btn-secondary btn-small" id="copy-quote-btn">Copy as text</button>
-          <button type="button" class="btn btn-primary btn-small" id="print-quote-btn">Print / Save as PDF</button>
-        </div>
-      </div>
-      <div class="quote-preview" id="quote-preview"></div>
-    </div>
-
-  </div>
-
+<main>
+  <h1>Job Quote Calculator has moved</h1>
+  <p id="msg">Taking you to its new home at builtbynick.co.uk&hellip;</p>
+  <p id="links"><a class="btn" id="go" href="https://builtbynick.co.uk/tools/job-quote-calculator/">Go to the new page</a></p>
 </main>
-
-<footer class="site-footer no-print">
-  <div class="wrap">
-    <p class="copyright">© <span id="year">2026</span> Nick Williams. Built with Claude Code.</p>
-    <ul class="footer-links">
-      <li><a href="https://www.linkedin.com/in/nick-williams-2835b914">LinkedIn</a></li>
-      <li><a href="https://github.com/RNDnick">GitHub</a></li>
-      <li><a href="mailto:nickswilliams@googlemail.com">Email</a></li>
-    </ul>
-  </div>
-</footer>
-
-<script src="../../js/main.js"></script>
-<script src="quote.js"></script>
+<script>
+(function () {
+  var dest = 'https://builtbynick.co.uk/tools/job-quote-calculator/' + location.search + location.hash;
+  document.getElementById('go').href = dest;
+  // Saved data lives in this address's browser storage and can't follow the move,
+  // so if there is some, offer the old copy (to export or print it) before leaving.
+  var saved = false;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('nw-') === 0 && k !== 'nw-edc-recent-v1') { saved = true; break; }
+    }
+  } catch (e) {}
+  if (!saved) { location.replace(dest); return; }
+  document.getElementById('msg').textContent = 'You have data saved in this browser against the old address. It cannot move across automatically, so open the old copy first if you need to export or print it.';
+  document.getElementById('links').insertAdjacentHTML('beforeend', '<a class="btn alt" href="legacy.html' + location.search + '">Open the old copy</a>');
+})();
+</script>
 </body>
 </html>

@@ -3,161 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IT Asset Tracker — Nick Williams</title>
-<meta name="description" content="Track hardware, warranty dates and who has what — stored in your browser, exportable to CSV, no account or database required.">
-
-<!-- TODO: update once a custom domain is live -->
-<link rel="canonical" href="https://your-domain.example/tools/asset-tracker/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nick Williams">
-<meta property="og:title" content="IT Asset Tracker">
-<meta property="og:description" content="Track hardware, warranty dates and who has what — stored in your browser, exportable to CSV, no account or database required.">
-<meta property="og:url" content="https://your-domain.example/tools/asset-tracker/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="IT Asset Tracker">
-<meta name="twitter:description" content="Track hardware, warranty dates and who has what — stored in your browser, exportable to CSV, no account or database required.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="../../css/style.css">
-<link rel="stylesheet" href="asset.css">
-<link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+<title>IT Asset Tracker has moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://builtbynick.co.uk/tools/asset-tracker/">
+<noscript><meta http-equiv="refresh" content="0; url=https://builtbynick.co.uk/tools/asset-tracker/"></noscript>
+<style>
+  body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f4ef;color:#1d1d1b}
+  main{max-width:34rem;padding:2rem}
+  h1{font-size:1.4rem;margin:0 0 .75rem}
+  a.btn{display:inline-block;margin:.25rem .5rem .25rem 0;padding:.6rem 1rem;border-radius:8px;background:#c4510c;color:#fff;text-decoration:none;font-weight:600}
+  a.alt{background:#fff;color:#1d1d1b;border:1px solid #bbb}
+</style>
 </head>
 <body>
-
-<header class="tool-topbar">
-  <div class="wrap tool-topbar-inner">
-    <a href="https://builtbynick.co.uk/" class="brand">Nick Williams</a>
-    <span class="pill tool-live-pill"><span class="dot"></span>Stored only in this browser — nothing is sent anywhere</span>
-    <a class="btn btn-primary btn-small" href="https://builtbynick.co.uk/#work">More tools →</a>
-  </div>
-</header>
-
-<main class="wrap asset-shell">
-
-  <div class="asset-intro">
-    <a href="https://builtbynick.co.uk/#work" class="back-link">← Back to the portfolio</a>
-    <span class="eyebrow">IT Asset Tracker</span>
-    <h1>Know what you own, and when the warranty runs out</h1>
-    <p class="lede">A lightweight asset and warranty log for teams too small to justify proper ITAM software. Add your hardware once and see what's covered, what's expiring soon, and what's already out of warranty. Everything is stored locally in this browser — export to CSV for reporting, or take a JSON backup to move your list to another device.</p>
-  </div>
-
-  <div class="asset-stats" id="asset-stats">
-    <button type="button" class="asset-stat" data-filter="all">
-      <span class="asset-stat-value" id="stat-total">0</span>
-      <span class="asset-stat-label">Total assets</span>
-    </button>
-    <button type="button" class="asset-stat ok" data-filter="ok">
-      <span class="asset-stat-value" id="stat-ok">0</span>
-      <span class="asset-stat-label">Under warranty</span>
-    </button>
-    <button type="button" class="asset-stat warn" data-filter="warn">
-      <span class="asset-stat-value" id="stat-expiring">0</span>
-      <span class="asset-stat-label">Expiring within 30 days</span>
-    </button>
-    <button type="button" class="asset-stat bad" data-filter="bad">
-      <span class="asset-stat-value" id="stat-expired">0</span>
-      <span class="asset-stat-label">Expired</span>
-    </button>
-    <button type="button" class="asset-stat disposed" data-filter="disposed">
-      <span class="asset-stat-value" id="stat-disposed">0</span>
-      <span class="asset-stat-label">Disposed</span>
-    </button>
-  </div>
-
-  <div class="asset-toolbar">
-    <input type="search" class="asset-search" id="search-input" placeholder="Search by name, serial or assigned to…">
-    <div class="asset-toolbar-actions">
-      <button type="button" class="btn btn-primary btn-small" id="add-asset-btn">+ Add asset</button>
-      <button type="button" class="btn btn-secondary btn-small" id="export-csv-btn">Export CSV</button>
-      <button type="button" class="btn btn-secondary btn-small" id="export-backup-btn">Export backup</button>
-      <button type="button" class="btn btn-secondary btn-small" id="import-backup-btn">Import backup</button>
-      <input type="file" id="import-file-input" accept="application/json" hidden>
-    </div>
-  </div>
-
-  <form class="asset-card asset-form" id="asset-form" hidden>
-    <input type="hidden" id="asset-id">
-    <div class="asset-form-grid">
-      <div class="asset-field-group">
-        <label for="asset-name">Name / description</label>
-        <input type="text" id="asset-name" placeholder="Dell Latitude 5420" required>
-      </div>
-      <div class="asset-field-group">
-        <label for="asset-category">Category</label>
-        <select id="asset-category">
-          <option>Laptop</option>
-          <option>Desktop</option>
-          <option>Monitor</option>
-          <option>Phone / tablet</option>
-          <option>Printer</option>
-          <option>Network equipment</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="asset-field-group">
-        <label for="asset-serial">Serial / asset number</label>
-        <input type="text" id="asset-serial" placeholder="Optional">
-      </div>
-      <div class="asset-field-group">
-        <label for="asset-assigned">Assigned to / location</label>
-        <input type="text" id="asset-assigned" placeholder="Optional">
-      </div>
-      <div class="asset-field-group">
-        <label for="asset-purchase-date">Purchase date</label>
-        <input type="date" id="asset-purchase-date">
-      </div>
-      <div class="asset-field-group">
-        <label for="asset-warranty-date">Warranty expiry</label>
-        <input type="date" id="asset-warranty-date">
-      </div>
-      <div class="asset-field-group">
-        <label for="asset-disposal-date">Disposal date</label>
-        <input type="date" id="asset-disposal-date">
-      </div>
-      <div class="asset-field-group full">
-        <label for="asset-notes">Notes</label>
-        <textarea id="asset-notes" placeholder="Optional"></textarea>
-      </div>
-    </div>
-    <div class="asset-form-actions">
-      <button type="submit" class="btn btn-primary btn-small" id="save-asset-btn">Add asset</button>
-      <button type="button" class="btn btn-secondary btn-small" id="cancel-edit-btn">Cancel</button>
-    </div>
-  </form>
-
-  <div class="asset-table-wrap">
-    <table class="asset-table" id="asset-table">
-      <thead>
-        <tr>
-          <th>Asset</th>
-          <th>Serial</th>
-          <th>Assigned to</th>
-          <th>Warranty</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody id="asset-table-body"></tbody>
-    </table>
-    <p class="asset-empty" id="asset-empty" hidden></p>
-  </div>
-
+<main>
+  <h1>IT Asset Tracker has moved</h1>
+  <p id="msg">Taking you to its new home at builtbynick.co.uk&hellip;</p>
+  <p id="links"><a class="btn" id="go" href="https://builtbynick.co.uk/tools/asset-tracker/">Go to the new page</a></p>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p class="copyright">© <span id="year">2026</span> Nick Williams. Built with Claude Code.</p>
-    <ul class="footer-links">
-      <li><a href="https://www.linkedin.com/in/nick-williams-2835b914">LinkedIn</a></li>
-      <li><a href="https://github.com/RNDnick">GitHub</a></li>
-      <li><a href="mailto:nickswilliams@googlemail.com">Email</a></li>
-    </ul>
-  </div>
-</footer>
-
-<script src="../../js/main.js"></script>
-<script src="asset.js"></script>
+<script>
+(function () {
+  var dest = 'https://builtbynick.co.uk/tools/asset-tracker/' + location.search + location.hash;
+  document.getElementById('go').href = dest;
+  // Saved data lives in this address's browser storage and can't follow the move,
+  // so if there is some, offer the old copy (to export or print it) before leaving.
+  var saved = false;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('nw-') === 0 && k !== 'nw-edc-recent-v1') { saved = true; break; }
+    }
+  } catch (e) {}
+  if (!saved) { location.replace(dest); return; }
+  document.getElementById('msg').textContent = 'You have data saved in this browser against the old address. It cannot move across automatically, so open the old copy first if you need to export or print it.';
+  document.getElementById('links').insertAdjacentHTML('beforeend', '<a class="btn alt" href="legacy.html' + location.search + '">Open the old copy</a>');
+})();
+</script>
 </body>
 </html>

@@ -3,73 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IT Service Desk — live demo — Nick Williams</title>
-<meta name="description" content="DeskFlow, a lightweight IT ticketing system with SLA clocks, a team board and reply/internal-note threads — running live below with a fake company's tickets.">
-
-<!-- TODO: update once a custom domain is live -->
-<link rel="canonical" href="https://your-domain.example/tools/it-helpdesk/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nick Williams">
-<meta property="og:title" content="IT Service Desk — live demo">
-<meta property="og:description" content="DeskFlow, a lightweight IT ticketing system with SLA clocks, a team board and reply/internal-note threads — running live below with a fake company's tickets.">
-<meta property="og:url" content="https://your-domain.example/tools/it-helpdesk/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="IT Service Desk — live demo">
-<meta name="twitter:description" content="DeskFlow, a lightweight IT ticketing system with SLA clocks, a team board and reply/internal-note threads — running live below with a fake company's tickets.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="../../css/style.css">
-<link rel="stylesheet" href="helpdesk.css">
-<link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+<title>IT Service Desk — live demo has moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://builtbynick.co.uk/tools/it-helpdesk/">
+<noscript><meta http-equiv="refresh" content="0; url=https://builtbynick.co.uk/tools/it-helpdesk/"></noscript>
+<style>
+  body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f4ef;color:#1d1d1b}
+  main{max-width:34rem;padding:2rem}
+  h1{font-size:1.4rem;margin:0 0 .75rem}
+  a.btn{display:inline-block;margin:.25rem .5rem .25rem 0;padding:.6rem 1rem;border-radius:8px;background:#c4510c;color:#fff;text-decoration:none;font-weight:600}
+  a.alt{background:#fff;color:#1d1d1b;border:1px solid #bbb}
+</style>
 </head>
 <body>
-
-<header class="tool-topbar">
-  <div class="wrap tool-topbar-inner">
-    <a href="https://builtbynick.co.uk/" class="brand">Nick Williams</a>
-    <span class="pill tool-live-pill"><span class="dot"></span>DeskFlow — the real app, fake company data</span>
-    <a class="btn btn-primary btn-small" href="mailto:nickswilliams@googlemail.com?subject=IT%20Service%20Desk%20enquiry">Enquire →</a>
-  </div>
-</header>
-
-<main class="wrap desk-shell">
-
-  <div class="desk-intro">
-    <a href="https://builtbynick.co.uk/#work" class="back-link">← Back to the portfolio</a>
-    <span class="eyebrow">IT Service Desk</span>
-    <h1>See it in action</h1>
-    <p class="lede">After 14 years in IT ops I've seen plenty of teams run their support from a shared inbox, or pay per agent for a platform they use a tenth of. DeskFlow is the middle ground: tickets with P1–P4 priorities and live SLA clocks, a drag-and-drop board, replies and internal notes in one thread, checklists, time logging, and a Reports page showing how the team is performing against its SLAs. It's loaded with a fake logistics company's tickets, so click around. Reply to the unanswered P2 or drag something to Resolved.</p>
-    <a href="https://rndnick.github.io/it-helpdesk/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">Open full-screen ↗</a>
-  </div>
-
-  <div class="desk-frame-wrap">
-    <div class="browser-frame desk-frame">
-      <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">DeskFlow · IT Service Desk</span></div>
-      <iframe
-        src="https://rndnick.github.io/it-helpdesk/"
-        title="DeskFlow — live IT service desk app"
-        loading="lazy"
-      ></iframe>
-    </div>
-    <p class="desk-frame-note">Everything you change is saved only in your own browser, and Settings → Reset demo data puts it back. If the embed above doesn't load (some browsers block third-party frames), <a href="https://rndnick.github.io/it-helpdesk/" target="_blank" rel="noopener">open it directly instead ↗</a>.</p>
-  </div>
-
+<main>
+  <h1>IT Service Desk — live demo has moved</h1>
+  <p id="msg">Taking you to its new home at builtbynick.co.uk&hellip;</p>
+  <p id="links"><a class="btn" id="go" href="https://builtbynick.co.uk/tools/it-helpdesk/">Go to the new page</a></p>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p class="copyright">© <span id="year">2026</span> Nick Williams. Built with Claude Code.</p>
-    <ul class="footer-links">
-      <li><a href="https://www.linkedin.com/in/nick-williams-2835b914">LinkedIn</a></li>
-      <li><a href="https://github.com/RNDnick">GitHub</a></li>
-      <li><a href="mailto:nickswilliams@googlemail.com">Email</a></li>
-    </ul>
-  </div>
-</footer>
-
-<script src="../../js/main.js"></script>
+<script>
+(function () {
+  var dest = 'https://builtbynick.co.uk/tools/it-helpdesk/' + location.search + location.hash;
+  document.getElementById('go').href = dest;
+  // Saved data lives in this address's browser storage and can't follow the move,
+  // so if there is some, offer the old copy (to export or print it) before leaving.
+  var saved = false;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('nw-') === 0 && k !== 'nw-edc-recent-v1') { saved = true; break; }
+    }
+  } catch (e) {}
+  if (!saved) { location.replace(dest); return; }
+  document.getElementById('msg').textContent = 'You have data saved in this browser against the old address. It cannot move across automatically, so open the old copy first if you need to export or print it.';
+  document.getElementById('links').insertAdjacentHTML('beforeend', '<a class="btn alt" href="legacy.html' + location.search + '">Open the old copy</a>');
+})();
+</script>
 </body>
 </html>
